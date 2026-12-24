@@ -21,6 +21,7 @@ sub(r"掃描 QR Code 進入社會英雄傳", "掃描 QR Code 進入社會英雄�
 sub(r'\s*<div class="howto">.*?</div>\s*(?=<div class="teacher-bar">)', '\n    ')
 sub(r'<div class="grp"><span class="glab">學生／家長</span><a class="pillbtn" href="student-guide\.html">[^<]*</a></div>', '')
 sub(r'<a class="pillbtn" href="principal\.html">校長後台</a>', '<a class="pillbtn" href="principal.html" style="border-color:#e0e0e0;color:#bbb;padding:5px 14px;font-size:.9rem" title="校長後台">🔒</a>')
+sub(r'<div class="teacher-bar">', '<div class="teacher-bar"><div class="grp"><a class="pillbtn" href="https://cyysongyy.github.io/CG-EXAM/">🏠 辰光英雄傳總入口</a></div>')
 sub(r'<script src="zhuyin\.js"></script>\n', '')
 sub(r"https://cyysongyy\.github\.io/chinese-hero/", URL)
 sub(r'📖 ✏️ 📝', '🌏 🗺️ 🏛️')
