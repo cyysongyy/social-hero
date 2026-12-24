@@ -32,6 +32,25 @@ function 初始設定() {
   建立班級密碼();
 }
 """
+
+# 科任老師後台密碼（只能看成績與錯題本）
+s = s.replace("var PRINCIPAL_PW = '1204';", "var SUBJECT_PW = '1234'; // ← 科任老師後台密碼（可看全校成績，不能改公告與密碼）\nvar PRINCIPAL_PW = '1204';", 1)
+a1 = "if (a === 'getAllLogs')      { if (!_checkPrincipalPw(body.pw))"
+assert a1 in s
+s = s.replace(a1, "if (a === 'verifySubject')   return json_({ ok: _checkViewPw(body.pw) });\n    if (a === 'getAllLogs')      { if (!_checkViewPw(body.pw))", 1)
+s = s.replace("if (b.role === 'principal') {\n        if (!_checkPrincipalPw(b.pw))", "if (b.role === 'principal' || b.role === 'subject') {\n        if (!(b.role === 'subject' ? _checkViewPw(b.pw) : _checkPrincipalPw(b.pw)))", 1)
+assert "b.role === 'subject' ?" in s
+s += """
+// 科任老師密碼（或校長／萬用密碼）可查看成績與錯題本
+function _checkViewPw(pw) {
+  pw = String(pw || '');
+  var okSubject = locked_(function () {
+    if (adminLocked_()) return false;
+    return !!SUBJECT_PW && pw === String(SUBJECT_PW);
+  });
+  return okSubject || _checkPrincipalPw(pw);
+}
+"""
 # 建立班級密碼 會把預設碼寫回 001，但不動老師自訂密碼
 os.makedirs('backend', exist_ok=True)
 open('backend/Code.gs', 'w', encoding='utf-8', newline='\n').write(s)
